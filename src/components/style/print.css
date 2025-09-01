@@ -1,0 +1,38 @@
+/* print.css or add to your existing CSS */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  
+  .invoice-template-1, .invoice-template-1 * {
+    visibility: visible;
+  }
+  
+  .invoice-template-1{
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: white;
+  }
+  
+  .btn, .no-print {
+    display: none !important;
+  }
+  
+  /* Ensure proper page breaks */
+  .invoice-template-1 {
+    page-break-before: always;
+    page-break-after: always;
+    page-break-inside: avoid;
+  }
+  
+  /* Optimize for A4 paper */
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}
